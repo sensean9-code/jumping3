@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <!-- ★ PWA 설정 ★ -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="차원점프">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <title>차원 점프</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game" width="400" height="600"></canvas>
+        
+        <!-- 터치 컨트롤 -->
+        <div id="touch-controls">
+            <button id="btn-left" class="touch-btn">◀</button>
+            <div id="item-buttons">
+                <button id="btn-fart" class="touch-btn item-btn">💨</button>
+                <button id="btn-jump" class="touch-btn item-btn">🚀</button>
+                <button id="btn-shield" class="touch-btn item-btn">🛡️</button>
+            </div>
+            <button id="btn-right" class="touch-btn">▶</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+
+    <!-- ★ 서비스워커 등록 (오프라인 작동 + 설치 가능) ★ -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(() => console.log('서비스워커 등록 성공'))
+                    .catch((err) => console.log('서비스워커 등록 실패:', err));
+            });
+        }
+    </script>
+</body>
+</html>

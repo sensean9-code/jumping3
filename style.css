@@ -1,0 +1,97 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body {
+    background: #222;
+    color: white;
+    font-family: sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: calc(100vh * 2 / 3);
+    max-height: calc(100vw * 3 / 2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    background: #87CEEB;
+    display: block;
+    image-rendering: auto;
+}
+
+#touch-controls {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 18px;
+    pointer-events: none;
+}
+
+.touch-btn {
+    pointer-events: auto;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 34px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.touch-btn:active {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0.92);
+}
+
+/* 아이템 버튼 묶음 (가운데) */
+#item-buttons {
+    display: flex;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.item-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    border-color: rgba(255, 220, 100, 0.7);
+    background: rgba(60, 50, 30, 0.4);
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #touch-controls { display: flex; }
+}
+
+@media (max-width: 768px) {
+    #touch-controls { display: flex; }
+}
